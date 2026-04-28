@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package connect6grpc;
+
+option java_package = "connect6grpc";
+option java_multiple_files = true;
+
+message Empty {}
+
+message RegisterResponse {
+  int32 player_id = 1;
+}
+
+message BoardState {
+  repeated string rows = 1;
+}
+
+message GameState {
+  BoardState board = 1;
+  int32 current_player = 2;
+  int32 move_number = 3;
+  string winner = 4;
+}
+
+message FirstMoveRequest {
+  int32 player_id = 1;
+  int32 x = 2;
+  int32 y = 3;
+}
+
+message MoveRequest {
+  int32 player_id = 1;
+  int32 x1 = 2;
+  int32 y1 = 3;
+  int32 x2 = 4;
+  int32 y2 = 5;
+}
+
+message MoveResponse {
+  bool success = 1;
+  string error_message = 2;
+}
+
+service Connect6Service {
+  rpc RegisterPlayer(Empty) returns (RegisterResponse);
+  rpc GetGameState(Empty) returns (GameState);
+  rpc MakeFirstMove(FirstMoveRequest) returns (MoveResponse);
+  rpc MakeMove(MoveRequest) returns (MoveResponse);
+  rpc ResetGame(Empty) returns (Empty);
+}
